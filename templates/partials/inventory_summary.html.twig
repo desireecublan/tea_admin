@@ -1,0 +1,29 @@
+<div class="row g-3">
+    {% for categoryData in inventoryData %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h6 class="card-title mb-0">{{ categoryData.categoryName }}</h6>
+                    <button class="btn btn-sm btn-outline-primary see-all-btn" data-category-id="{{ categoryData.categoryId }}">See All</button>
+                </div>
+                <div class="card-body">
+                    <div class="row g-2">
+                        {% for product in categoryData.products %}
+                            <div class="col-12">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span class="fw-bold">{{ product.productName }}</span>
+                                        <div class="text-muted small">{{ product.variant }}</div>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="text-success small">{{ product.stockQuantity }} in stock</div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>

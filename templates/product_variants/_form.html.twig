@@ -1,0 +1,108 @@
+{{ form_start(form, {'attr': {'class': 'row g-2'}}) }}
+    <div class="col-6">
+        {{ form_row(form.product, {'attr': {'class': 'form-control'}}) }}
+    </div>
+    <div class="col-6">
+        {{ form_row(form.teaForms, {'attr': {'class': 'form-control'}}) }}
+        <datalist id="teaFormsList">
+            <option value="loose leaf">
+            <option value="tea bags">
+            <option value="powder">
+        </datalist>
+    </div>
+    <div class="col-6">
+        {{ form_row(form.blendType, {'attr': {'class': 'form-control'}}) }}
+        <datalist id="blendTypeList">
+            <option value="original blend">
+            <option value="traditional blend">
+            <option value="premium blend">
+            <option value="custom blend">
+        </datalist>
+    </div>
+    <div class="col-6">
+        {{ form_row(form.unit, {'attr': {'class': 'form-control'}}) }}
+        <datalist id="unitList">
+            <option value="grams">
+            <option value="pieces">
+        </datalist>
+    </div>
+    <div class="col-6">
+        {{ form_row(form.quantityPerUnit, {'attr': {'class': 'form-control'}}) }}
+        <datalist id="quantityList">
+            <option value="25">
+            <option value="50">
+            <option value="75">
+            <option value="100">
+        </datalist>
+    </div>
+    <div class="col-6">
+        {{ form_row(form.price, {'attr': {'class': 'form-control'}}) }}
+    </div>
+    <div class="col-12">
+        <button class="btn btn-primary">{{ button_label|default('Save') }}</button>
+    </div>
+{{ form_end(form) }}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const teaFormsInput = document.getElementById('product_variants_teaForms');
+    const unitInput = document.getElementById('product_variants_unit');
+    const quantityInput = document.getElementById('product_variants_quantityPerUnit');
+    const quantityDatalist = document.getElementById('quantityList');
+
+    function updateUnit() {
+        const selectedValue = teaFormsInput.value.toLowerCase().trim();
+        if (selectedValue === 'loose leaf' || selectedValue === 'powder') {
+            unitInput.value = 'grams';
+            unitInput.disabled = true;
+        } else if (selectedValue === 'tea bags') {
+            unitInput.value = 'pieces';
+            unitInput.disabled = true;
+        } else {
+            // For custom tea forms, enable unit selection
+            unitInput.disabled = false;
+        }
+        updateQuantityOptions();
+    }
+
+    function updateQuantityOptions() {
+        const unitValue = unitInput.value.toLowerCase().trim();
+        // Clear existing options
+        quantityDatalist.innerHTML = '';
+
+        if (unitValue === 'grams') {
+            quantityDatalist.innerHTML = `
+                <option value="50">
+                <option value="75">
+                <option value="100">
+            `;
+        } else if (unitValue === 'pieces') {
+            quantityDatalist.innerHTML = `
+                <option value="25">
+                <option value="50">
+            `;
+        } else {
+            // Default options if unit is not recognized
+            quantityDatalist.innerHTML = `
+                <option value="25">
+                <option value="50">
+                <option value="75">
+                <option value="100">
+            `;
+        }
+    }
+
+    if (teaFormsInput && unitInput) {
+        teaFormsInput.addEventListener('input', updateUnit);
+        teaFormsInput.addEventListener('change', updateUnit);
+    }
+
+    if (unitInput) {
+        unitInput.addEventListener('input', updateQuantityOptions);
+        unitInput.addEventListener('change', updateQuantityOptions);
+    }
+
+    // Initialize on page load
+    updateQuantityOptions();
+});
+</script>

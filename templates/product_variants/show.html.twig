@@ -1,0 +1,64 @@
+{% extends 'layouts/vertical.html.twig' %}
+
+{% set title = 'Product Variant Details' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box">
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item"><a href="{{ path('home') }}">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="{{ path('app_product_variants_index') }}">Product Variants</a></li>
+                        <li class="breadcrumb-item active">Details</li>
+                    </ol>
+                </div>
+                <h4 class="page-title">Product Variant Details</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body py-3">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5 class="card-title">Product Variant Information</h5>
+                            <dl class="row">
+                                <dt class="col-sm-4">ID</dt>
+                                <dd class="col-sm-8">{{ product_variant.id }}</dd>
+                                <dt class="col-sm-4">Product Name</dt>
+                                <dd class="col-sm-8">{{ product_variant.product.name }}</dd>
+                                <dt class="col-sm-4">Tea Forms</dt>
+                                <dd class="col-sm-8">{{ product_variant.teaForms }}</dd>
+                                <dt class="col-sm-4">Blend Type</dt>
+                                <dd class="col-sm-8">{{ product_variant.blendType }}</dd>
+                                <dt class="col-sm-4">Unit</dt>
+                                <dd class="col-sm-8">{{ product_variant.unit }}</dd>
+                                <dt class="col-sm-4">Quantity Per Unit</dt>
+                                <dd class="col-sm-8">{{ product_variant.quantityPerUnit }}</dd>
+                                <dt class="col-sm-4">Price</dt>
+                                <dd class="col-sm-8">₱{{ product_variant.price }}</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-2">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body py-2">
+                    <a href="{{ path('app_product_variants_index') }}" class="btn btn-secondary me-2"><i class="mdi mdi-arrow-left me-1"></i>Back to list</a>
+                    <a href="{{ path('app_product_variants_edit', {'id': product_variant.id}) }}" class="btn btn-warning me-2"><i class="mdi mdi-pencil me-1"></i>Edit</a>
+                    {{ include('product_variants/_delete_form.html.twig') }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

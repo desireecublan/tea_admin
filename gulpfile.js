@@ -6,7 +6,7 @@ var gulp = require("gulp"),
     sass = require('gulp-sass')(require('sass')),
     sourcemaps = require("gulp-sourcemaps"),
     del = require('del'),
-    autoprefixer = require("gulp-autoprefixer"),
+    autoprefixer = require("autoprefixer"),
     cleanCSS = require('gulp-clean-css'),
     rename = require("gulp-rename"),
     concat = require("gulp-concat"),
@@ -75,42 +75,16 @@ function data() {
 
 // compile & minify sass
 function css() {
-    gulp
+    return gulp
         .src([folder.src + "/scss/*.scss"])
         .pipe(sourcemaps.init())
         .pipe(sass()) // scss to css
-        .pipe(
-            autoprefixer({
-                overrideBrowserslist: ['> 1%']
-            })
-        )
         .pipe(gulp.dest(folder.dist_assets + "css/"))
         .pipe(cleanCSS())
         .pipe(
             rename({
                 // rename app.css to icons.min.css
                 suffix: ".min"
-            })
-        )
-        .pipe(sourcemaps.write("./")) // source maps for icons.min.css
-        .pipe(gulp.dest(folder.dist_assets + "css/"))
-
-    return gulp
-        .src([folder.src + "/scss/*.scss"])
-        .pipe(sourcemaps.init())
-        .pipe(sass()) // scss to css
-        .pipe(
-            autoprefixer({
-                overrideBrowserslist: ['> 1%']
-            })
-        )
-        .pipe(gulp.dest(folder.dist_assets + "css/"))
-        .pipe(rtlcss())
-        .pipe(cleanCSS())
-        .pipe(
-            rename({
-                // rename app.css to icons.min.css
-                suffix: "-rtl.min"
             })
         )
         .pipe(sourcemaps.write("./")) // source maps for icons.min.css

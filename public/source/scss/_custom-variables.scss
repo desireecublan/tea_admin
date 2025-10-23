@@ -2,33 +2,123 @@
 // custom-variables.scss
 //
 
+// Color Palette
+$brand-green:                                       #D9E7E2; // Primary (Brand Green) - Sidebar background, hover highlights, calm accent backgrounds
+$leaf-green:                                        #4C8577; // Primary Accent (Leaf Green) - Brand mark, icons, hover accents, primary buttons
+$soft-beige:                                        #F9F7F2; // Secondary (Soft Beige) - Page background or section dividers
+$charcoal:                                          #333333; // Text Primary - Body text, headings
+$slate-gray:                                        #6B7280; // Text Secondary - Muted labels or secondary content
+$white:                                             #FFFFFF; // Card Background - For panels and cards
+$light-gray:                                        #E5E7EB; // Border / Divider - Panel and section dividers
+$coral-red:                                         #F87171; // Danger / Alert - Expired or critical warnings
+$amber:                                             #FBBF24; // Warning - Low stock or caution notes
+$sky-blue:                                          #60A5FA; // Info - Informational messages or stats
+$mint-green:                                        #86EFAC; // Success - Success notifications or confirmations
 
-//sidebar
-$sidebar-bg:                                      #ffffff;
-$sidebar-bg-dark:                                 #001b2f;
+// Theme Colors Override
+$primary:                                           $leaf-green;
+$secondary:                                         $soft-beige;
+$success:                                           $mint-green;
+$info:                                              $sky-blue;
+$warning:                                           $amber;
+$danger:                                            $coral-red;
+$light:                                             $soft-beige;
+$dark:                                              $charcoal;
+
+// Body and Text
+$body-color:                                        $charcoal;
+$body-bg:                                           $soft-beige; // Updated to match page background
+$body-secondary-color:                              $slate-gray;
+
+// Sidebar
+$sidebar-bg:                                        $white;
+$sidebar-bg-dark:                                   #001b2f;
 $sidebar-width:                                     260px;
 $sidebar-width-sm:                                  70px;
-$sidebar-item:                                       #2f384f;
-$sidebar-item-hover:                                 #287F71;
-$sidebar-item-active:                                #287F71;
-$sidebar-item-active-bg:                             #287F711a;
-$sidebar-item-size:                                  0.938rem;
-$sidebar-sub-item-size:                              0.875rem;
+$sidebar-item:                                      $charcoal;
+$sidebar-item-hover:                                $brand-green;
+$sidebar-item-active:                               $leaf-green;
+$sidebar-item-active-bg:                            rgba($brand-green, 0.1);
+$sidebar-item-size:                                 0.938rem;
+$sidebar-sub-item-size:                             0.875rem;
 
-//dark sidebar menu color
-$sidebar-item-color-dark:                            #7d8099;
-$sidebar-item-hover-color-dark:                      #ffffff;
-$sidebar-item-hover-color-dark-bg:                   #1c1c21;
-$sidebar-item-active-color-dark:                     #ffffff;
+// Dark sidebar menu color
+$sidebar-item-color-dark:                           #7d8099;
+$sidebar-item-hover-color-dark:                     #ffffff;
+$sidebar-item-hover-color-dark-bg:                  #1c1c21;
+$sidebar-item-active-color-dark:                    #ffffff;
 
-
-//Topbar
+// Topbar
 $topbar-height:                                     70px;
-$topbar-bg-light:                                 #ffffff;
-$topbar-bg-dark:                                  var(--#{$variable-prefix}topbar-bg-dark);
-$topbar-search-bg:                                var(--#{$variable-prefix}topbar-search-bg);
-$topbar-search-bg-dark:                           var(--#{$variable-prefix}topbar-search-bg-dark);
-
+$topbar-bg-light:                                   $white;
+$topbar-bg-dark:                                    var(--#{$variable-prefix}topbar-bg-dark);
+$topbar-search-bg:                                  var(--#{$variable-prefix}topbar-search-bg);
+$topbar-search-bg-dark:                             var(--#{$variable-prefix}topbar-search-bg-dark);
 
 // Footer
-$footer-bg:                                       transparent;
+$footer-bg:                                         transparent;
+
+// Buttons
+$btn-primary-bg:                                    $leaf-green;
+$btn-primary-color:                                 $white;
+$btn-primary-border:                                none;
+$btn-primary-hover-bg:                              #3A6C61; // Darker green
+$btn-secondary-bg:                                  $white;
+$btn-secondary-color:                               $leaf-green;
+$btn-secondary-border:                              $leaf-green;
+$btn-secondary-hover-bg:                            $brand-green;
+$btn-danger-bg:                                     $coral-red;
+$btn-danger-color:                                  $white;
+$btn-danger-border:                                 none;
+$btn-danger-hover-bg:                               #E15E5E; // Darker red
+$btn-disabled-bg:                                   $light-gray;
+$btn-disabled-color:                                #9CA3AF;
+$btn-disabled-border:                               none;
+
+// Links
+$link-color:                                        $leaf-green;
+$link-hover-color:                                  #3A6C61; // Slightly darker
+
+// Cards
+$card-bg:                                           $white;
+$card-border-color:                                 $light-gray;
+$card-hover-shadow:                                 0 2px 6px rgba(0,0,0,0.08);
+
+// Chart Colors
+$chart-category-a:                                  $amber; // #FBBF24
+$chart-category-b:                                  $coral-red; // #F87171
+$chart-category-c:                                  $sky-blue; // #60A5FA
+$chart-category-d:                                  $mint-green; // #86EFAC
+$chart-category-e:                                  $leaf-green; // #4C8577
+
+// Chart Transparency Variations
+$chart-category-a-alpha:                            rgba(251, 191, 36, 0.2); // Amber with 20% opacity
+$chart-category-b-alpha:                            rgba(248, 113, 113, 0.2); // Coral Red with 20% opacity
+$chart-category-c-alpha:                            rgba(96, 165, 250, 0.2); // Sky Blue with 20% opacity
+$chart-category-d-alpha:                            rgba(134, 239, 172, 0.2); // Mint Green with 20% opacity
+$chart-category-e-alpha:                            rgba(76, 133, 119, 0.2); // Leaf Green with 20% opacity
+
+// Alerts
+$alert-success-bg:                                  rgba($mint-green, 0.1);
+$alert-success-border:                              $mint-green;
+$alert-success-color:                               darken($mint-green, 20%);
+$alert-warning-bg:                                  rgba($amber, 0.1);
+$alert-warning-border:                              $amber;
+$alert-warning-color:                               darken($amber, 20%);
+$alert-danger-bg:                                   rgba($coral-red, 0.1);
+$alert-danger-border:                               $coral-red;
+$alert-danger-color:                                darken($coral-red, 20%);
+$alert-info-bg:                                     rgba($sky-blue, 0.1);
+$alert-info-border:                                 $sky-blue;
+$alert-info-color:                                  darken($sky-blue, 20%);
+
+// Notifications
+$stock-alert-bg:                                    #FEF3C7; // Light amber background
+$stock-alert-border:                                $amber;
+$stock-alert-color:                                 #92400E;
+$expired-notice-bg:                                 #FEE2E2; // Light coral background
+$expired-notice-border:                             $coral-red;
+$expired-notice-color:                              #7F1D1D;
+$success-toast-bg:                                  #DCFCE7; // Light mint background
+$success-toast-border:                              $mint-green;
+$success-toast-color:                               #14532D;

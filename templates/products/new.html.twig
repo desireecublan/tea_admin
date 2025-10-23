@@ -1,0 +1,32 @@
+{% extends 'layouts/vertical.html.twig' %}
+
+{% set title = 'Create New Product' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box">
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item"><a href="{{ path('home') }}">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="{{ path('app_products_index') }}">Products</a></li>
+                        <li class="breadcrumb-item active">Create</li>
+                    </ol>
+                </div>
+                <h4 class="page-title">Create New Product</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body py-2">
+                    {{ include('products/_form.html.twig') }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

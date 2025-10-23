@@ -1,0 +1,33 @@
+{% if lowStocks or expiredStocks or damagedStocks %}
+    <div class="alert alert-warning">
+        {% if lowStocks %}
+            <p class="mb-2"><strong>Low Stock:</strong></p>
+            <ul class="mb-2">
+                {% for stock in lowStocks %}
+                    <li>{{ stock.productName }} ({{ stock.variant }}): {{ stock.quantity }} remaining</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% if expiredStocks %}
+            <p class="mb-2"><strong>Expired:</strong></p>
+            <ul class="mb-2">
+                {% for stock in expiredStocks %}
+                    <li>{{ stock.productName }} ({{ stock.variant }}): Expired on {{ stock.expiryDate|date('Y-m-d') }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% if damagedStocks %}
+            <p class="mb-2"><strong>Damaged:</strong></p>
+            <ul class="mb-0">
+                {% for stock in damagedStocks %}
+                    <li>{{ stock.productName }} ({{ stock.variant }}): {{ stock.quantity }} units</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+{% else %}
+    <div class="alert alert-success">
+        <h6 class="alert-heading">All Stocks Good!</h6>
+        <p class="mb-0">All products have sufficient stock levels.</p>
+    </div>
+{% endif %}

@@ -1,0 +1,114 @@
+// Dashboard specific styles
+.dashboard {
+  .card {
+    background-color: $white;
+    border-color: $light-gray;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+    .card-header {
+      background-color: $brand-green;
+      color: $white;
+      border-bottom: 1px solid $light-gray;
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+  }
+
+  // Inventory summary cards
+  .inventory-summary {
+    .card {
+      border-left: 4px solid $leaf-green;
+
+      &.low-stock {
+        border-left-color: $amber;
+      }
+
+      &.out-of-stock {
+        border-left-color: $coral-red;
+      }
+
+      .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: $charcoal;
+      }
+
+      .stat-label {
+        color: $slate-gray;
+        font-size: 0.875rem;
+      }
+    }
+  }
+
+  // Category distribution chart
+  .category-chart {
+    .chart-container {
+      position: relative;
+      height: 300px;
+    }
+  }
+
+  // Recent activities
+  .recent-activities {
+    .activity-item {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid $light-gray;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .activity-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: $brand-green;
+        color: $white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1rem;
+      }
+
+      .activity-content {
+        flex: 1;
+
+        .activity-title {
+          font-weight: 600;
+          color: $charcoal;
+          margin-bottom: 0.25rem;
+        }
+
+        .activity-time {
+          color: $slate-gray;
+          font-size: 0.875rem;
+        }
+      }
+    }
+  }
+
+  // Stock alerts
+  .stock-alerts {
+    .alert {
+      border-radius: 6px;
+      border: none;
+      margin-bottom: 0.75rem;
+
+      &.alert-warning {
+        background-color: $stock-alert-bg;
+        color: $stock-alert-color;
+        border-left: 4px solid $stock-alert-border;
+      }
+
+      &.alert-danger {
+        background-color: $expired-notice-bg;
+        color: $expired-notice-color;
+        border-left: 4px solid $expired-notice-border;
+      }
+    }
+  }
+}

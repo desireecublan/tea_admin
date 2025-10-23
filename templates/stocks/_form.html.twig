@@ -1,0 +1,53 @@
+{{ form_start(form, {'attr': {'class': 'row g-3'}}) }}
+    <div class="col-6">
+        {{ form_row(form.productVariant, {'attr': {'class': 'form-control'}}) }}
+    </div>
+    <div class="col-6">
+        {{ form_row(form.supplier, {'attr': {'class': 'form-control'}}) }}
+    </div>
+    <div class="col-6">
+        {{ form_row(form.quantity, {'attr': {'class': 'form-control'}}) }}
+    </div>
+    <div class="col-6">
+        {{ form_row(form.unitCost, {'attr': {'class': 'form-control'}}) }}
+    </div>
+    <div class="col-6">
+        {{ form_row(form.dateReceived, {'attr': {'class': 'form-control'}}) }}
+    </div>
+    <div class="col-6">
+        {{ form_row(form.expiryDate, {'attr': {'class': 'form-control'}}) }}
+    </div>
+    <div class="col-12">
+        {{ form_row(form.status, {'attr': {'class': 'form-control'}}) }}
+    </div>
+    <div class="col-12">
+        <button class="btn btn-primary">{{ button_label|default('Save') }}</button>
+    </div>
+{{ form_end(form) }}
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const productVariantSelect = document.getElementById('stocks_productVariant');
+    const supplierSelect = document.getElementById('stocks_supplier');
+    const unitCostInput = document.getElementById('stocks_unitCost');
+
+    function updateFields() {
+        const selectedOption = productVariantSelect.options[productVariantSelect.selectedIndex];
+        if (selectedOption && selectedOption.value) {
+            unitCostInput.value = selectedOption.getAttribute('data-price') || '';
+            const supplierId = selectedOption.getAttribute('data-supplier-id');
+            if (supplierId) {
+                supplierSelect.value = supplierId;
+            }
+        } else {
+            unitCostInput.value = '';
+        }
+    }
+
+    if (productVariantSelect) {
+        productVariantSelect.addEventListener('change', updateFields);
+        // Initialize on page load
+        updateFields();
+    }
+});
+</script>

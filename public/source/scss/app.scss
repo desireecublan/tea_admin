@@ -10,11 +10,11 @@ File: Main Css File
 //Fonts
 @import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap');
 
-@import "node_modules/bootstrap/scss/functions";
-@import "node_modules/bootstrap/scss/variables";
+@import "../../../node_modules/bootstrap/scss/functions";
+@import "../../../node_modules/bootstrap/scss/variables";
 @import "variables";
 @import "custom-variables";
-@import "node_modules/bootstrap/scss/bootstrap";
+@import "../../../node_modules/bootstrap/scss/bootstrap";
 
 // Structure
 @import "custom/structure/general";
@@ -55,6 +55,12 @@ File: Main Css File
 @import "custom/plugins/calendar";
 
 // Pages
+@import "custom/pages/dashboard";
+@import "custom/pages/categories";
+@import "custom/pages/products";
+@import "custom/pages/product-variants";
+@import "custom/pages/suppliers";
+@import "custom/pages/stocks";
 @import "custom/pages/timeline";
 @import "custom/pages/pricing";
 @import "custom/pages/faq";

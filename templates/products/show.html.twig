@@ -1,0 +1,73 @@
+{% extends 'layouts/vertical.html.twig' %}
+
+{% set title = 'Product Details' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box">
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item"><a href="{{ path('home') }}">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="{{ path('app_products_index') }}">Products</a></li>
+                        <li class="breadcrumb-item active">Details</li>
+                    </ol>
+                </div>
+                <h4 class="page-title">Product Details</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body py-3">
+                    {% if product.images %}
+                        <div class="mb-3">
+                            <h5>Images</h5>
+                            <div class="row">
+                                {% for image in product.images %}
+                                    <div class="col-md-3 mb-3">
+                                        <img src="{{ asset('images/products/' ~ image) }}" class="img-fluid rounded" alt="{{ product.name }}">
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5 class="card-title">Product Information</h5>
+                            <dl class="row">
+                                <dt class="col-sm-4">ID</dt>
+                                <dd class="col-sm-8">{{ product.id }}</dd>
+                                <dt class="col-sm-4">Name</dt>
+                                <dd class="col-sm-8">{{ product.name }}</dd>
+                                <dt class="col-sm-4">Description</dt>
+                                <dd class="col-sm-8">{{ product.description }}</dd>
+                                <dt class="col-sm-4">Created At</dt>
+                                <dd class="col-sm-8">{{ product.createdAt ? product.createdAt|date('Y-m-d H:i:s') : '' }}</dd>
+                                <dt class="col-sm-4">Updated At</dt>
+                                <dd class="col-sm-8">{{ product.updatedAt ? product.updatedAt|date('Y-m-d H:i:s') : '' }}</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-2">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body py-2">
+                    <a href="{{ path('app_products_index') }}" class="btn btn-secondary me-2"><i class="mdi mdi-arrow-left me-1"></i>Back to list</a>
+                    <a href="{{ path('app_products_edit', {'id': product.id}) }}" class="btn btn-warning me-2"><i class="mdi mdi-pencil me-1"></i>Edit</a>
+                    {{ include('products/_delete_form.html.twig') }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

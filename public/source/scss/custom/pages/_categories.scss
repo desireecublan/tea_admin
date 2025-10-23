@@ -1,0 +1,285 @@
+// Categories page specific styles
+.categories-page {
+  .page-header {
+    background-color: $white;
+    border-bottom: 1px solid $light-gray;
+    padding: 1.5rem 0;
+
+    h1 {
+      color: $charcoal;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .breadcrumb {
+      background-color: transparent;
+      padding: 0;
+
+      .breadcrumb-item {
+        a {
+          color: $leaf-green;
+
+          &:hover {
+            color: #3A6C61;
+          }
+        }
+
+        &.active {
+          color: $slate-gray;
+        }
+      }
+    }
+  }
+
+  .categories-grid {
+    .category-card {
+      background-color: $white;
+      border: 1px solid $light-gray;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      overflow: hidden;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border-color: $brand-green;
+      }
+
+      .category-header {
+        background-color: $brand-green;
+        color: $white;
+        padding: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        .category-icon {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background-color: rgba(255, 255, 255, 0.2);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .category-name {
+          font-weight: 600;
+          margin: 0;
+        }
+      }
+
+      .category-body {
+        padding: 1.5rem;
+
+        .category-stats {
+          display: flex;
+          justify-content: space-between;
+          margin-bottom: 1rem;
+
+          .stat-item {
+            text-align: center;
+
+            .stat-number {
+              font-size: 1.5rem;
+              font-weight: 700;
+              color: $charcoal;
+              display: block;
+            }
+
+            .stat-label {
+              color: $slate-gray;
+              font-size: 0.875rem;
+            }
+          }
+        }
+
+        .category-description {
+          color: $slate-gray;
+          font-size: 0.875rem;
+          margin-bottom: 1rem;
+        }
+      }
+
+      .category-footer {
+        padding: 0 1.5rem 1.5rem;
+
+        .btn {
+          width: 100%;
+          margin-bottom: 0.5rem;
+
+          &:last-child {
+            margin-bottom: 0;
+          }
+        }
+      }
+    }
+  }
+
+  .add-category-btn {
+    background-color: $leaf-green;
+    border-color: $leaf-green;
+    color: $white;
+
+    &:hover {
+      background-color: #3A6C61;
+      border-color: #3A6C61;
+    }
+  }
+
+  // Category form modal
+  .category-form {
+    .modal-header {
+      background-color: $brand-green;
+      color: $white;
+      border-bottom: none;
+
+      .modal-title {
+        font-weight: 600;
+      }
+
+      .btn-close {
+        filter: invert(1);
+      }
+    }
+
+    .modal-body {
+      .form-group {
+        margin-bottom: 1.5rem;
+
+        label {
+          font-weight: 600;
+          color: $charcoal;
+          margin-bottom: 0.5rem;
+          display: block;
+        }
+
+        .form-control {
+          border: 1px solid $light-gray;
+          border-radius: 4px;
+          padding: 0.75rem;
+          font-size: 0.875rem;
+
+          &:focus {
+            border-color: $leaf-green;
+            box-shadow: 0 0 0 0.2rem rgba(76, 133, 119, 0.25);
+          }
+        }
+
+        .invalid-feedback {
+          color: $coral-red;
+          font-size: 0.875rem;
+          margin-top: 0.25rem;
+        }
+      }
+    }
+
+    .modal-footer {
+      border-top: 1px solid $light-gray;
+      padding-top: 1rem;
+
+      .btn-secondary {
+        background-color: $white;
+        border-color: $light-gray;
+        color: $charcoal;
+
+        &:hover {
+          background-color: $light-gray;
+          border-color: $slate-gray;
+        }
+      }
+
+      .btn-primary {
+        background-color: $leaf-green;
+        border-color: $leaf-green;
+
+        &:hover {
+          background-color: #3A6C61;
+          border-color: #3A6C61;
+        }
+      }
+    }
+  }
+
+  // Data table styling
+  .table {
+    background-color: $white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+    thead {
+      th {
+        background-color: $brand-green;
+        color: $white;
+        border: none;
+        font-weight: 600;
+        padding: 1rem;
+        text-transform: uppercase;
+        font-size: 0.875rem;
+        letter-spacing: 0.5px;
+      }
+    }
+
+    tbody {
+      tr {
+        &:hover {
+          background-color: rgba($brand-green, 0.05);
+        }
+
+        td {
+          border-color: $light-gray;
+          padding: 1rem;
+          vertical-align: middle;
+
+          .category-name {
+            font-weight: 600;
+            color: $charcoal;
+          }
+
+          .category-description {
+            color: $slate-gray;
+            font-size: 0.875rem;
+          }
+        }
+      }
+    }
+  }
+
+  // Action buttons
+  .action-buttons {
+    .btn {
+      margin-right: 0.5rem;
+
+      &:last-child {
+        margin-right: 0;
+      }
+
+      &.btn-sm {
+        padding: 0.375rem 0.75rem;
+        font-size: 0.875rem;
+      }
+    }
+
+    .btn-outline-primary {
+      color: $leaf-green;
+      border-color: $leaf-green;
+
+      &:hover {
+        background-color: $leaf-green;
+        border-color: $leaf-green;
+      }
+    }
+
+    .btn-outline-danger {
+      color: $coral-red;
+      border-color: $coral-red;
+
+      &:hover {
+        background-color: $coral-red;
+        border-color: $coral-red;
+        color: $white;
+      }
+    }
+  }
+}

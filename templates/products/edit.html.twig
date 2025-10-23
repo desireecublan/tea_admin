@@ -1,0 +1,51 @@
+{% extends 'layouts/vertical.html.twig' %}
+
+{% set title = 'Edit Product' %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box">
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item"><a href="{{ path('home') }}">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="{{ path('app_products_index') }}">Products</a></li>
+                        <li class="breadcrumb-item active">Edit</li>
+                    </ol>
+                </div>
+                <h4 class="page-title">Edit Product</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body py-2">
+                    {% if product.image %}
+                        <div class="mb-3">
+                            <label class="form-label">Current Image</label>
+                            <div>
+                                <img src="{{ asset('images/products/' ~ product.image) }}" alt="{{ product.name }}" style="max-width: 200px; max-height: 200px; object-fit: cover;">
+                            </div>
+                        </div>
+                    {% endif %}
+                    {{ include('products/_form.html.twig', {'button_label': 'Update'}) }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-1">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body py-1">
+                    <a href="{{ path('app_products_index') }}" class="btn btn-secondary me-2"><i class="mdi mdi-arrow-left me-1"></i>Back to list</a>
+                    {{ include('products/_delete_form.html.twig') }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
